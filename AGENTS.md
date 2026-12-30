@@ -20,7 +20,6 @@ A push to `master` runs `.github/workflows/deploy.yml`, which **publishes the li
 - Node runs the `.ts` files directly by stripping types, so imports include the `.ts` extension, and enums and other syntax that emits code are off limits.
 - The home page is intentionally empty: the nav is the home page. On a section page, the current nav link becomes the large title in the corner and leads back home, and the header and other links are hidden.
 - Page animations are cross-document view transitions, styled in `src/styles/transitions.css`. The `@view-transition` opt-in is inline in `src/templates.ts`, because transitions are skipped at random when it is in the external stylesheet. Each nav link needs a unique `view-transition-name`.
-- The contact form has no backend, so submitting it sends nothing.
 
 ## Adding things
 
@@ -32,6 +31,6 @@ A push to `master` runs `.github/workflows/deploy.yml`, which **publishes the li
 ## Conventions
 
 - All content must be in the built HTML and readable without JS. Web components enhance markup that is already there, and use light DOM so the global styles apply.
-- Elements with no behaviour need no JS: `form-field` is a custom element styled only by CSS, and `zune-square` is a class.
+- Reusable pieces with no behaviour are CSS classes, such as `zune-square`.
 - Existing URLs stay the same.
 - The site copy is John's own casual, first-person voice. Leave its wording alone unless asked to change it.
