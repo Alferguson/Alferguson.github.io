@@ -1,0 +1,35 @@
+/* Animates between pages with no JS. Browsers without support just navigate.
+   The @view-transition opt-in is inline in templates.ts. */
+
+.nav-about {
+  view-transition-name: nav-about;
+}
+
+.nav-blog {
+  view-transition-name: nav-blog;
+}
+
+.nav-contact {
+  view-transition-name: nav-contact;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--move-nav-speed);
+  animation-timing-function: ease-in-out;
+}
+
+main {
+  animation: fade-in var(--fade-time) ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main {
+    animation: none;
+  }
+}

@@ -1,0 +1,73 @@
+/* The nav is the home page. On a section page the current link becomes the
+   large title in the top left corner; transitions.css animates the move. */
+
+/* Out of flow, so it doesn't take up a row of the layout grid */
+.site-nav {
+  position: absolute;
+}
+
+.site-nav > ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav li {
+  left: 45%;
+  position: fixed;
+}
+
+.nav-about {
+  top: 25%;
+}
+
+.nav-blog {
+  top: 40%;
+}
+
+.nav-contact {
+  top: 55%;
+}
+
+.site-nav a {
+  display: block;
+  text-decoration: none;
+  transition: transform 0.5s ease;
+}
+
+.site-nav a:hover {
+  transform: scale(1.1);
+}
+
+.site-nav h3 {
+  color: var(--white-color);
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.site-nav h6 {
+  color: var(--grey-color);
+  font-size: 1rem;
+  margin: 0 0 0 0.75em;
+  position: absolute;
+  text-transform: uppercase;
+  top: 50px;
+}
+
+.site-nav .is-hidden {
+  visibility: hidden;
+}
+
+.site-nav .is-current {
+  left: 0;
+  top: -70px;
+}
+
+.is-current h3 {
+  color: var(--grey-color);
+  font-size: 8rem;
+}
+
+.is-current h6 {
+  display: none;
+}
