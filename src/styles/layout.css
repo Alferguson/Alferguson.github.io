@@ -37,11 +37,10 @@
 
 .social-icons {
   display: flex;
-  justify-content: space-between;
+  gap: 14px;
   list-style-type: none;
   margin-right: 20px;
   padding: 0;
-  width: 100px;
 }
 
 .social-icons svg {
