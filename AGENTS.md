@@ -33,4 +33,5 @@ A push to `master` runs `.github/workflows/deploy.yml`, which **publishes the li
 - All content must be in the built HTML and readable without JS. Web components enhance markup that is already there, and use light DOM so the global styles apply.
 - Reusable pieces with no behaviour are CSS classes, such as `zune-square`.
 - Existing URLs stay the same.
+- `static/fonts/` holds more fonts than the site uses, kept on purpose for future use. To use one, add an `@font-face` rule in `src/styles/base.css`.
 - The site copy is John's own casual, first-person voice. Leave its wording alone unless asked to change it.
