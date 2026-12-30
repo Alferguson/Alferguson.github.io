@@ -3,30 +3,46 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import * as esbuild from "esbuild";
 import { readPages, readPosts, type Page } from "./src/content.ts";
-import { blogIndexPage, postPage, renderPage } from "./src/templates.ts";
+import { readCareerRecord, type CareerRecord } from "./src/record.ts";
+import {
+  blogIndexPage,
+  postPage,
+  renderPage,
+  workPage
+} from "./src/templates.ts";
 
 const root = import.meta.dirname;
 const dist = path.join(root, "dist");
 const serve = process.argv.includes("--serve");
 
-async function writePage(page: Page, socialIcons: string): Promise<void> {
+async function writePage(
+  page: Page,
+  record: CareerRecord,
+  socialIcons: string
+): Promise<void> {
   const name = page.path.endsWith("/") ? `${page.path}index.html` : page.path;
   const file = path.join(dist, name);
   await mkdir(path.dirname(file), { recursive: true });
   // "wx" fails the build if two pages claim the same path.
-  await writeFile(file, renderPage(page, socialIcons), { flag: "wx" });
+  await writeFile(file, renderPage(page, record, socialIcons), { flag: "wx" });
 }
 
 await rm(dist, { recursive: true, force: true });
 await cp(path.join(root, "static"), dist, { recursive: true });
 
-const [pages, posts, socialIcons] = await Promise.all([
+const [pages, posts, record, socialIcons] = await Promise.all([
   readPages(path.join(root, "src/pages")),
   readPosts(path.join(root, "src/posts")),
+  readCareerRecord(root),
   readFile(path.join(root, "src/social-icons.html"), "utf8")
 ]);
-const allPages = [...pages, blogIndexPage(posts), ...posts.map(postPage)];
-await Promise.all(allPages.map((page) => writePage(page, socialIcons)));
+const allPages = [
+  ...pages,
+  workPage(record),
+  blogIndexPage(posts),
+  ...posts.map(postPage)
+];
+await Promise.all(allPages.map((page) => writePage(page, record, socialIcons)));
 
 const options: esbuild.BuildOptions = {
   absWorkingDir: root,

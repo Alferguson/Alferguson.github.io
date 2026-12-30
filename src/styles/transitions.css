@@ -5,6 +5,10 @@
   view-transition-name: nav-about;
 }
 
+.nav-work {
+  view-transition-name: nav-work;
+}
+
 .nav-blog {
   view-transition-name: nav-blog;
 }

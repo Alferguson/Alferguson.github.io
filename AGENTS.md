@@ -21,6 +21,15 @@ A push to `master` runs `.github/workflows/deploy.yml`, which **publishes the li
 - The home page is intentionally empty: the nav is the home page. On a section page, the current nav link becomes the large title in the corner and leads back home, and the header and other links are hidden.
 - Page animations are cross-document view transitions, styled in `src/styles/transitions.css`. The `@view-transition` opt-in is inline in `src/templates.ts`, because transitions are skipped at random when it is in the external stylesheet. Each nav link needs a unique `view-transition-name`.
 
+## Career data
+
+`portfolio.json` and `brag/entries/*.md` are the master record for the site, the resume and LinkedIn. Change facts there first. The Work page, header tagline and meta description are generated from them by `src/record.ts`; `src/pages/about.html` is hand-written, so check it still agrees.
+
+- The format belongs to the `ai-era-job-kit` plugin, whose scripts read the same files. Extra fields such as `skills` and `location` are only for the site.
+- To add an accomplishment, write a `### ` entry in `brag/entries/YYYY-MM-DD.md` with `status: curated`, then link it from a job's `highlights` as `brag/entries/<file>#<slug of the heading>`. Entries for a project instead need a `Portfolio artifact` line with its name.
+- The first 5 highlights of a job are visible and the rest are folded, so put the strongest first.
+- This repo is public. Keep out phone numbers, client names, employers' internal metrics and performance ratings. Never invent a number.
+
 ## Adding things
 
 - **Page:** add `src/pages/<name>.html` with `title` and `path` front matter. Give `path` a trailing slash, and set `section` to the nav section it belongs to.
@@ -34,4 +43,4 @@ A push to `master` runs `.github/workflows/deploy.yml`, which **publishes the li
 - Reusable pieces with no behaviour are CSS classes, such as `zune-square`.
 - Existing URLs stay the same.
 - `static/fonts/` holds more fonts than the site uses, kept on purpose for future use. To use one, add an `@font-face` rule in `src/styles/base.css`.
-- The site copy is John's own casual, first-person voice. Leave its wording alone unless asked to change it.
+- The hand-written site copy is John's own casual, first-person voice. Leave its wording alone unless asked to change it.

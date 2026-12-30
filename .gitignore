@@ -3,3 +3,12 @@ dist/
 *.log
 .env
 .DS_Store
+
+# Raw job-search data. This repo is public, so only curated entries go in.
+brag/inbox/
+.friday-setup-state.json
+*[Rr]esume*
+linkedin*.txt
+linkedin*.pdf
+Profile.pdf
+sync.md

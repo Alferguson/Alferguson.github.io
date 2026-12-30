@@ -1,11 +1,14 @@
 import { escapeHtml, type Page, type Post } from "./content.ts";
+import type { CareerRecord, Highlight } from "./record.ts";
 
 const SITE_TITLE = "John Alexander Ferguson's Portfolio";
-const DESCRIPTION =
-  "Portfolio for John Alexander Ferguson, a Software Engineer with an emphasis in Front-End Technologies";
+
+/** Highlights shown per job before the rest are folded away. */
+const VISIBLE_HIGHLIGHTS = 5;
 
 const NAV_LINKS = [
   { section: "about", href: "/about/", label: "about", detail: "me" },
+  { section: "work", href: "/work/", label: "work", detail: "history" },
   { section: "blog", href: "/blog/", label: "blog", detail: "posts" },
   { section: "contact", href: "/contact/", label: "contact", detail: "me" }
 ];
@@ -42,7 +45,11 @@ function renderNav(current?: string): string {
 }
 
 /** Wraps a page's body in the shared document, header, nav and footer. */
-export function renderPage(page: Page, socialIcons: string): string {
+export function renderPage(
+  page: Page,
+  record: CareerRecord,
+  socialIcons: string
+): string {
   const title = page.title ? `${page.title} | ${SITE_TITLE}` : SITE_TITLE;
   const isHome = page.section === "home";
 
@@ -52,7 +59,7 @@ export function renderPage(page: Page, socialIcons: string): string {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(DESCRIPTION)}" />
+    <meta name="description" content="${escapeHtml(record.summary)}" />
     <link rel="icon" href="/favicon.ico" />
     ${VIEW_TRANSITION_STYLE}
     <link rel="stylesheet" href="/styles.css" />
@@ -63,7 +70,7 @@ export function renderPage(page: Page, socialIcons: string): string {
     <header class="site-header${isHome ? "" : " is-hidden"}">
       <div class="site-title">
         <h3>John (Alex)ander Ferguson</h3>
-        <h6>full stack web developer</h6>
+        <h6>${escapeHtml(record.role.toLowerCase())}</h6>
       </div>
       ${socialIcons}
     </header>
@@ -78,6 +85,76 @@ ${page.body}
   </body>
 </html>
 `;
+}
+
+function renderHighlight({ what, impact }: Highlight): string {
+  const sentences = impact ? `${what}. ${impact}.` : `${what}.`;
+  return `<li>${escapeHtml(sentences)}</li>`;
+}
+
+function renderHighlights(highlights: Highlight[]): string {
+  const visible = highlights.slice(0, VISIBLE_HIGHLIGHTS);
+  const rest = highlights.slice(VISIBLE_HIGHLIGHTS);
+  const more = rest.length
+    ? `<details>
+        <summary>${rest.length} more</summary>
+        <ul>${rest.map(renderHighlight).join("")}</ul>
+      </details>`
+    : "";
+  return `<ul>${visible.map(renderHighlight).join("")}</ul>${more}`;
+}
+
+/** Turns "2021-07" into "July 2021". */
+function formatMonth(date: string): string {
+  if (date === "present") return "Present";
+  return new Date(`${date}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+}
+
+export function workPage(record: CareerRecord): Page {
+  const jobs = record.jobs.map(
+    (job) => `
+    <article>
+      <h3>${escapeHtml(job.org)}</h3>
+      <p class="work-meta">${escapeHtml(job.title)}<br />${formatMonth(job.start)} - ${formatMonth(job.end)}, ${escapeHtml(job.location)}</p>
+      ${renderHighlights(job.highlights)}
+    </article>`
+  );
+  const projects = record.projects.map((project) => {
+    const name = escapeHtml(project.name);
+    return `
+    <article>
+      <h3>${project.url ? `<a href="${escapeHtml(project.url)}">${name}</a>` : name}</h3>
+      <p class="work-meta">${escapeHtml(project.oneLiner)}<br />${escapeHtml(project.org)}</p>
+      ${renderHighlights(project.highlights)}
+    </article>`;
+  });
+  const skills = record.skills.map(
+    ({ group, items }) =>
+      `<dt>${escapeHtml(group)}</dt><dd>${escapeHtml(items.join(", "))}</dd>`
+  );
+  const education = record.education.map(
+    (line) => `<li>${escapeHtml(line)}</li>`
+  );
+
+  return {
+    path: "/work/",
+    title: "Work",
+    section: "work",
+    body: `<section class="page-section work">
+  <h1>${escapeHtml(record.role)}</h1>
+  <p>${escapeHtml(record.summary)}</p>
+  <h2>Experience</h2>${jobs.join("")}
+  <h2>Projects</h2>${projects.join("")}
+  <h2>Skills</h2>
+  <dl>${skills.join("")}</dl>
+  <h2>Education</h2>
+  <ul>${education.join("")}</ul>
+</section>`
+  };
 }
 
 export function blogIndexPage(posts: Post[]): Page {

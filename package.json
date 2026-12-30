@@ -6,7 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node --watch-path=src --watch-path=static --watch-path=build.ts build.ts --serve",
+    "dev": "node --watch-path=src --watch-path=static --watch-path=build.ts --watch-path=portfolio.json --watch-path=brag/entries build.ts --serve",
     "build": "npm run typecheck && node build.ts",
     "typecheck": "tsc",
     "format": "prettier --write ."

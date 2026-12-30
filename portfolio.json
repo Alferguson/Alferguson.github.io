@@ -1,0 +1,200 @@
+{
+  "_about": "Master record for the site, resume and LinkedIn. The Work page is built from this file and brag/entries/. Everything here is public: no phone number, client names or internal metrics.",
+  "profile": {
+    "name": "John Alexander Ferguson",
+    "headline": "Senior Software Engineer | Full-Stack & Agentic Engineering | TypeScript, React, React Native, Node.js | Building with AI Agents | ex-Meta",
+    "target_role": "Senior Software Engineer",
+    "onet_code": "15-1252.00",
+    "summary": "Former nutritionist (almost a dietitian!) turned full-stack software engineer. I build web and mobile products with TypeScript, React, React Native, Node.js and Python/Django.",
+    "location": "San Francisco, CA",
+    "email": "alferguson@berkeley.edu"
+  },
+  "links": {
+    "site": "https://alferguson.github.io",
+    "github": "https://github.com/Alferguson",
+    "linkedin": "https://www.linkedin.com/in/johnalexanderferguson"
+  },
+  "skills": [
+    {
+      "group": "AI",
+      "items": [
+        "Agentic Engineering",
+        "LLM-Assisted Development",
+        "AI Context Engineering"
+      ]
+    },
+    {
+      "group": "Front end",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "HTML/CSS",
+        "React",
+        "React Native",
+        "Expo",
+        "TanStack Query",
+        "GraphQL/Relay",
+        "Flow",
+        "Accessibility (WCAG)"
+      ]
+    },
+    {
+      "group": "Back end",
+      "items": [
+        "Node.js",
+        "Python/Django",
+        "REST",
+        "WebSockets (WSS)",
+        "XML",
+        "SQL",
+        "PostgreSQL",
+        "SQLite",
+        "Firebase/FCM"
+      ]
+    },
+    {
+      "group": "Testing and delivery",
+      "items": [
+        "E2E & Unit Testing",
+        "Maestro",
+        "GitHub Actions",
+        "Fly.io",
+        "AWS (S3)",
+        "Git/Mercurial",
+        "Jira"
+      ]
+    },
+    {
+      "group": "People",
+      "items": ["Mentorship"]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Software Engineer (Contract)",
+      "org": "Software Consultancy",
+      "location": "Remote",
+      "start": "2026-08",
+      "end": "present",
+      "highlights": [
+        "brag/entries/2026-12-30.md#built-full-stack-features-for-a-consumer-mobile-app-ios-android-and-its-backend-api",
+        "brag/entries/2026-12-30.md#set-up-ai-assisted-development-for-the-mobile-codebase-with-context-files-coding-rules-and-a-tool-that-runs-tasks-in-parallel",
+        "brag/entries/2026-12-30.md#designed-and-built-a-push-notification-system-with-daily-caps-delivery-tracking-retries-and-deep-link-routing",
+        "brag/entries/2026-12-30.md#set-up-end-to-end-ui-testing-with-maestro-backed-by-seed-scripts",
+        "brag/entries/2026-12-30.md#built-a-github-actions-ci-cd-pipeline-that-deploys-staging-builds-on-every-push",
+        "brag/entries/2026-12-30.md#migrated-legacy-react-native-screens-from-javascript-to-typescript-and-onto-a-new-backend-api",
+        "brag/entries/2026-12-30.md#rebuilt-the-client-data-layer-on-tanstack-query-with-offline-persistence-and-re-fetching-on-reconnect",
+        "brag/entries/2026-12-30.md#built-new-user-onboarding-and-account-creation-including-linking-provisional-accounts-and-claiming-legacy-ones-through-oauth",
+        "brag/entries/2026-12-30.md#built-timezone-aware-engagement-features-such-as-weekly-streaks",
+        "brag/entries/2026-12-30.md#integrated-in-app-subscription-purchases-with-server-side-entitlement-checks-and-conversion-analytics",
+        "brag/entries/2026-12-30.md#wrote-sql-and-django-orm-queries-for-workout-search-athlete-data-and-conversion-tracking",
+        "brag/entries/2026-12-30.md#built-gesture-driven-ui-with-react-native-reanimated-such-as-a-custom-scroll-snapping-card-deck",
+        "brag/entries/2026-12-30.md#improved-accessibility-in-the-mobile-app-voiceover-wcag",
+        "brag/entries/2026-12-30.md#supported-staging-builds-and-deploys-on-ios-and-fly-io"
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "org": "Meta",
+      "location": "San Francisco, CA",
+      "start": "2021-07",
+      "end": "2025-09",
+      "highlights": [
+        "brag/entries/2026-12-30.md#led-gdpr-compliance-for-ad-creation-and-built-ads-manager-s-compliance-features-in-react-and-html",
+        "brag/entries/2026-12-30.md#directed-an-organization-wide-effort-to-standardize-how-new-user-acquisition-is-measured",
+        "brag/entries/2026-12-30.md#led-a-multi-quarter-cross-team-initiative-in-ads-manager",
+        "brag/entries/2026-12-30.md#mentored-junior-engineers-to-promotion",
+        "brag/entries/2026-12-30.md#used-ai-agents-and-wrote-codebase-context-files-for-them",
+        "brag/entries/2026-12-30.md#built-acquisition-tracking-across-web-and-mobile-including-deep-links",
+        "brag/entries/2026-12-30.md#migrated-legacy-state-management-to-graphql-and-relay-under-a-tight-deadline",
+        "brag/entries/2026-12-30.md#organized-a-logging-cleanup-across-teams",
+        "brag/entries/2026-12-30.md#published-testing-guidance-adopted-across-teams",
+        "brag/entries/2026-12-30.md#resolved-dozens-of-high-priority-production-incidents",
+        "brag/entries/2026-12-30.md#championed-engineering-culture-through-biweekly-eng-syncs-and-retros",
+        "brag/entries/2026-12-30.md#built-internal-automation-bots-and-task-templates-for-meta-business-suite-s-mobile-app"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer",
+      "org": "Digilock",
+      "location": "San Francisco, CA",
+      "start": "2020-10",
+      "end": "2021-06",
+      "highlights": [
+        "brag/entries/2026-12-30.md#led-production-of-a-test-framework-for-websocket-wss-and-rest-apis",
+        "brag/entries/2026-12-30.md#reviewed-pull-requests-set-documentation-and-linter-standards-and-worked-directly-with-clients",
+        "brag/entries/2026-12-30.md#modernized-agile-planning-with-time-estimates-priority-scales-and-component-based-tickets",
+        "brag/entries/2026-12-30.md#stored-and-served-images-and-other-assets-from-aws-s3-buckets"
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "org": "Digilock",
+      "location": "San Francisco, CA",
+      "start": "2019-06",
+      "end": "2020-10",
+      "highlights": [
+        "brag/entries/2026-12-30.md#designed-and-built-a-client-server-system-using-bluetooth-low-energy-and-secure-websockets",
+        "brag/entries/2026-12-30.md#documented-rest-api-endpoints-and-sql-queries-and-set-up-team-wide-linting-with-prettier",
+        "brag/entries/2026-12-30.md#set-up-communication-between-engineering-stakeholders-and-sales-at-a-company-new-to-software-development"
+      ]
+    },
+    {
+      "title": "Full-Stack Developer",
+      "org": "Redwood Credit Union",
+      "location": "Santa Rosa, CA",
+      "start": "2018-04",
+      "end": "2019-06",
+      "highlights": [
+        "brag/entries/2026-12-30.md#led-the-transition-of-internal-banking-tools-from-net-to-react-redux-and-node-js-apps",
+        "brag/entries/2026-12-30.md#led-the-team-s-react-adoption-and-established-tdd-with-react-testing-library-and-pull-request-checks",
+        "brag/entries/2026-12-30.md#organized-workshops-on-functional-programming",
+        "brag/entries/2026-12-30.md#led-the-https-migration-across-internal-servers-with-devops"
+      ]
+    },
+    {
+      "title": "Coding Teaching Assistant",
+      "org": "UC Berkeley",
+      "location": "Berkeley, CA",
+      "start": "2018-01",
+      "end": "2018-04",
+      "highlights": [
+        "brag/entries/2026-12-30.md#mentored-students-in-full-stack-development-data-structures-and-algorithms"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "Network Locks",
+      "one_liner": "Mobile, web and server products for managing locks from anywhere",
+      "org": "Digilock",
+      "url": "",
+      "repo": "",
+      "depth": 3,
+      "skills": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "JWT",
+        "GitHub Actions",
+        "CI/CD",
+        "Jest"
+      ]
+    },
+    {
+      "name": "PackageHold",
+      "one_liner": "Temporary storage for retail customers, workplaces and courier deliveries",
+      "org": "Digilock",
+      "url": "",
+      "repo": "",
+      "depth": 2,
+      "skills": ["JavaScript", "React", "SVG", "HTML"]
+    }
+  ],
+  "education_line": "B.S. Nutritional Sciences: Dietetics, University of California, Berkeley (2013-2017); Full-Stack Coding Bootcamp, University of California, Berkeley (2017-2018); AI and software engineering coursework, master.dev",
+  "brag": {
+    "entries": "brag/entries",
+    "inbox": "brag/inbox"
+  }
+}
