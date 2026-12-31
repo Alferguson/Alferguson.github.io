@@ -1,0 +1,77 @@
+.layout {
+  display: grid;
+  grid-template-rows: 20vh minmax(75vh, auto) 5vh;
+  margin: auto;
+  width: 100%;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 20px;
+  margin-top: 20px;
+}
+
+/* Section pages keep the header's space, but show the section title there */
+.site-header.is-hidden {
+  visibility: hidden;
+}
+
+.site-title {
+  width: 20%;
+}
+
+/* The gradient spans the container, not the width of the text */
+.site-title > h3 {
+  background: var(--zune-gradient);
+  background-clip: text;
+  color: transparent;
+  font-size: 1.5em;
+  margin: 0;
+}
+
+.site-title > h6 {
+  margin: 0;
+  text-align: right;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+  list-style-type: none;
+  margin-right: 20px;
+  padding: 0;
+}
+
+.social-icons svg {
+  fill: var(--white-color);
+}
+
+main {
+  display: flow-root;
+  min-width: 0;
+}
+
+footer {
+  color: var(--grey-color);
+  font-size: 0.8em;
+  margin-right: 20px;
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .layout {
+    width: 85%;
+  }
+
+  .site-header {
+    flex-direction: column;
+    margin: auto;
+    text-align: center;
+    width: 100%;
+  }
+
+  .site-title {
+    width: 50%;
+  }
+}

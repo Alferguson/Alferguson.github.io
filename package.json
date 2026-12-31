@@ -1,0 +1,21 @@
+{
+  "name": "alferguson.github.io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=static --watch-path=build.ts --watch-path=portfolio.json --watch-path=brag/entries build.ts --serve",
+    "build": "npm run typecheck && node build.ts",
+    "typecheck": "tsc",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "marked": "^18.4.5",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
